@@ -1,0 +1,12 @@
+{
+  "name": "Ovi's Fitness Hub",
+  "description": "A world-class premium gym in Srinagar, Kashmir, offering state-of-the-art equipment, personal training, and a motivating fitness atmosphere.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Fitness Training",
+    "Strength & Conditioning",
+    "Women-Only Sessions"
+  ]
+}
