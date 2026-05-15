@@ -33,8 +33,8 @@ import {
   Target
 } from 'lucide-react';
 
-// Ovi's Fitness Hub Details
-const BUSINESS_NAME = "Ovi's Fitness Hub";
+// Ovi's Fitness Club Details
+const BUSINESS_NAME = "Ovi's Fitness Club";
 const LOCATION_COORD = { lat: 33.9575, lng: 74.8328 }; // Approximate Nowgam Srinagar
 const MAP_ID = 'OVIS_FITNESS_MAP';
 const CONTACT_NUMBER = "+91 9149800778";
@@ -42,7 +42,6 @@ const INSTAGRAM_HANDLE = "@ovi_fitness_hub";
 const MAP_URL = "https://maps.app.goo.gl/JETVNZWMvHXN8PPc7";
 
 const API_KEY =
-  process.env.GOOGLE_MAPS_PLATFORM_KEY ||
   (import.meta as any).env?.VITE_GOOGLE_MAPS_PLATFORM_KEY ||
   '';
 
@@ -53,25 +52,34 @@ function BackgroundAnimation() {
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
       <motion.div 
         animate={{ 
-          scale: [1, 1.2, 1],
-          x: [0, 100, 0],
-          y: [0, 50, 0],
-          rotate: [0, 90, 0]
+          scale: [1, 1.5, 1],
+          x: [0, 150, -50, 0],
+          y: [0, -50, 100, 0],
+          rotate: [0, 180, 360]
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-neon/5 blur-[150px] rounded-full"
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vh] bg-neon/10 blur-[120px] rounded-full"
       />
       <motion.div 
         animate={{ 
-          scale: [1.2, 1, 1.2],
-          x: [0, -100, 0],
-          y: [0, -50, 0],
-          rotate: [0, -90, 0]
+          scale: [1.2, 1, 1.5, 1.2],
+          x: [0, -150, 50, 0],
+          y: [0, 150, -100, 0],
+          rotate: [360, 180, 0]
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-neon/10 blur-[150px] rounded-full"
+        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vh] bg-purple-600/10 blur-[120px] rounded-full"
       />
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 contrast-150 brightness-100"></div>
+      <motion.div 
+        animate={{ 
+          scale: [1, 1.8, 1],
+          x: [0, 50, -50, 0],
+          y: [0, -150, 50, 0],
+        }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+        className="absolute top-[40%] left-[40%] w-[40vw] h-[40vh] bg-blue-600/10 blur-[100px] rounded-full"
+      />
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 contrast-150 brightness-100 mix-blend-overlay"></div>
     </div>
   );
 }
@@ -121,7 +129,7 @@ export default function App() {
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 px-6 py-4 flex justify-between items-center ${scrolled ? 'bg-black/90 backdrop-blur-xl border-b border-white/10' : 'bg-transparent'}`}>
         <div className="flex items-center gap-3">
           <div className="bg-neon text-black p-1.5 rounded-sm font-black text-xl italic leading-none">O</div>
-          <span className="font-display font-black text-xl tracking-tighter uppercase italic">Ovi's <span className="text-neon">Fitness</span> Hub</span>
+          <span className="font-display font-black text-xl tracking-tighter uppercase italic">Ovi's <span className="text-neon">Fitness</span> Club</span>
         </div>
         
         <div className="hidden lg:flex gap-8 items-center">
@@ -186,7 +194,7 @@ export default function App() {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block bg-neon/10 text-neon px-4 py-1.5 rounded-full text-[10px] uppercase font-black tracking-[0.3em] border border-neon/30 mb-8 italic">
-              Premium Unisex Fitness Hub
+              Premium Unisex Fitness Club
             </span>
             <h1 className="text-6xl md:text-9xl font-display font-black leading-none tracking-tighter uppercase italic mb-8">
               Transform Your <span className="text-neon">Body</span>.<br />
@@ -198,7 +206,7 @@ export default function App() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button className="bg-neon text-black px-10 py-5 rounded-full font-black uppercase text-xs tracking-widest hover:scale-105 hover:shadow-[0_0_30px_rgba(204,255,0,0.4)] transition-all flex items-center justify-center gap-2">
-                Join the Hub <ChevronRight className="w-5 h-5" />
+                Join the Club <ChevronRight className="w-5 h-5" />
               </button>
               <button className="bg-white/5 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-black uppercase text-xs tracking-widest hover:bg-white/10 transition-all">
                 Membership Plans
@@ -222,7 +230,7 @@ export default function App() {
           <div className="inline-block px-3 py-1 bg-neon text-black text-[10px] font-black uppercase tracking-widest italic rounded">The Culture</div>
           <h2 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter italic italic">Beyond Just <br/><span className="text-neon">A Gym.</span></h2>
           <p className="text-gray-400 text-lg leading-relaxed font-light italic">
-            Ovi’s Fitness Hub is not just a gym. It’s a sanctuary where discipline, confidence, and transformation are forged. Located in the heart of Srinagar, we bring world-class equipment and professional guidance to help you reach your peak potential.
+            Ovi’s Fitness Club is not just a gym. It’s a sanctuary where discipline, confidence, and transformation are forged. Located in the heart of Srinagar, we bring world-class equipment and professional guidance to help you reach your peak potential.
           </p>
           
           <div className="grid grid-cols-2 gap-6 pt-8">
@@ -263,7 +271,7 @@ export default function App() {
       </section>
 
       {/* Services Section */}
-      <section id="programs" className="bg-[#0a0a0a] py-32 px-6">
+      <section id="programs" className="relative py-32 px-6 z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
              <h2 className="text-5xl md:text-8xl font-display font-black uppercase italic tracking-tighter mb-4">Elite <span className="text-neon">Programs</span></h2>
@@ -272,13 +280,13 @@ export default function App() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: "Gym", icon: <Dumbbell />, desc: "State-of-the-art open gym access with premium equipment.", img: "https://images.unsplash.com/photo-1541534741688-6078c64b52d2?auto=format&fit=crop&q=80" },
-              { title: "Kickboxing", icon: <Target />, desc: "High-energy combat sessions for self-defense and agility.", img: "https://images.unsplash.com/photo-1552072805-2a9039d00e57?auto=format&fit=crop&q=80" },
-              { title: "Crossfit", icon: <Activity />, desc: "Functional high-intensity workouts for total body power.", img: "https://images.unsplash.com/photo-1533681904393-9ab6eba7b4d3?auto=format&fit=crop&q=80" },
+              { title: "Gym", icon: <Dumbbell />, desc: "State-of-the-art open gym access with premium equipment.", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80" },
+              { title: "Kickboxing", icon: <Target />, desc: "High-energy combat sessions for self-defense and agility.", img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&q=80" },
+              { title: "Crossfit", icon: <Activity />, desc: "Functional high-intensity workouts for total body power.", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80" },
               { title: "Personal Training", icon: <Users />, desc: "One-on-one expert guidance customized for your goals.", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80" },
-              { title: "Aquatics", icon: <Waves />, desc: "Therapeutic and high-resistance pool-based fitness sessions.", img: "https://images.unsplash.com/photo-1530549387074-d562b66d8b6c?auto=format&fit=crop&q=80" },
-              { title: "Weight training", icon: <Dumbbell />, desc: "Hypertrophy and strength-focused professional routines.", img: "https://images.unsplash.com/photo-1534367507873-d2b7e24959cd?auto=format&fit=crop&q=80" },
-              { title: "Cycling", icon: <Bike />, desc: "High-octane indoor cycling for cardiovascular endurance.", img: "https://images.unsplash.com/photo-1552538935-23c284e1b1b6?auto=format&fit=crop&q=80" }
+              { title: "Aquatics", icon: <Waves />, desc: "Therapeutic and high-resistance pool-based fitness sessions.", img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80" },
+              { title: "Weight training", icon: <Dumbbell />, desc: "Hypertrophy and strength-focused professional routines.", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80" },
+              { title: "Cycling", icon: <Bike />, desc: "High-octane indoor cycling for cardiovascular endurance.", img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80" }
             ].map((service, i) => (
               <motion.div 
                 key={i}
@@ -286,11 +294,11 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -10 }}
-                className="bg-[#111] rounded-3xl border border-white/5 overflow-hidden hover:border-neon hover:shadow-[0_0_40px_rgba(204,255,0,0.1)] transition-all group cursor-pointer"
+                className="bg-white/[0.02] backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden hover:border-neon hover:shadow-[0_0_40px_rgba(204,255,0,0.15)] transition-all group cursor-pointer"
               >
                 <div className="h-48 overflow-hidden relative">
                   <img src={service.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={service.title} referrerPolicy="no-referrer" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111] to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   <div className="absolute top-4 left-4 w-12 h-12 bg-black/50 backdrop-blur-md text-neon rounded-xl flex items-center justify-center group-hover:bg-neon group-hover:text-black transition-all">
                     {service.icon}
                   </div>
@@ -309,7 +317,7 @@ export default function App() {
       </section>
 
       {/* Trainers Section */}
-      <section id="trainers" className="py-32 px-6">
+      <section id="trainers" className="relative py-32 px-6 z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
              <h2 className="text-5xl md:text-8xl font-display font-black uppercase italic tracking-tighter mb-4">Elite <span className="text-neon">Command</span></h2>
@@ -318,9 +326,9 @@ export default function App() {
 
           <div className="grid md:grid-cols-3 gap-12">
             {[
-              { name: "Ovi", Role: "Founder & Head Coach", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=2070" },
-              { name: "Irfan", Role: "Strength Specialist", img: "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&q=80" },
-              { name: "Zaid", Role: "Crossfit Expert", img: "https://images.unsplash.com/photo-1583454110551-21f2fa2002k?auto=format&fit=crop&q=80" }
+              { name: "Ovi", Role: "Founder & Head Coach", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80" },
+              { name: "Irfan", Role: "Strength Specialist", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80" },
+              { name: "Zaid", Role: "Crossfit Expert", img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80" }
             ].map((trainer, i) => (
               <motion.div 
                 key={i}
@@ -343,15 +351,15 @@ export default function App() {
       </section>
 
       {/* Women's Fitness Accent Section */}
-      <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-[#FF007F]/5 mix-blend-overlay"></div>
+      <section className="relative py-32 overflow-hidden z-10">
+        <div className="absolute inset-0 bg-[#FF007F]/10 blur-3xl rounded-full mix-blend-overlay"></div>
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
            <div className="order-2 lg:order-1">
              <div className="aspect-video rounded-3xl overflow-hidden border border-[#FF007F]/20 relative">
                <img 
-                 src="https://images.unsplash.com/photo-1549476464-37392f71752a?auto=format&fit=crop&q=80&w=2070" 
+                 src="https://images.unsplash.com/photo-1574680096145-d05b474e2158?auto=format&fit=crop&q=80&w=2070" 
                  alt="Women Fitness" 
-                 className="w-full h-full object-cover filter brightness-75"
+                 className="w-full h-full object-cover filter brightness-75 grayscale opacity-80 mix-blend-luminosity"
                  referrerPolicy="no-referrer"
                />
                <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent flex items-center p-12">
@@ -387,7 +395,7 @@ export default function App() {
       </section>
 
       {/* Membership Plans */}
-      <section id="membership" className="py-32 px-6 bg-black relative">
+      <section id="membership" className="relative py-32 px-6 z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
              <h2 className="text-5xl md:text-8xl font-display font-black uppercase italic tracking-tighter mb-4">Membership <span className="text-neon">tiers</span></h2>
@@ -402,9 +410,9 @@ export default function App() {
             ].map((plan, i) => (
               <div 
                 key={i}
-                className={`p-1 flex flex-col rounded-[2.5rem] relative ${plan.popular ? 'bg-gradient-to-b from-neon to-black/20' : 'bg-white/5'}`}
+                className={`p-1 flex flex-col rounded-[2.5rem] relative ${plan.popular ? 'bg-gradient-to-b from-neon to-white/10' : 'bg-white/10'}`}
               >
-                <div className="bg-[#111] h-full rounded-[2.4rem] p-12 flex flex-col items-center text-center">
+                <div className="bg-black/40 backdrop-blur-2xl h-full rounded-[2.4rem] p-12 flex flex-col items-center text-center">
                   {plan.popular && <span className="absolute -top-4 bg-neon text-black px-6 py-1 rounded-full text-[10px] uppercase font-black tracking-widest italic">Most Popular</span>}
                   <h3 className="text-2xl font-display font-black italic uppercase mb-8 tracking-tighter">{plan.name}</h3>
                   <div className="flex items-baseline mb-8">
@@ -422,7 +430,7 @@ export default function App() {
                   </div>
                   
                   <a 
-                    href={`https://wa.me/${CONTACT_NUMBER.replace(/\D/g, '')}?text=Hi Ovi's Fitness Hub, I want to join for the ${plan.name} plan.`}
+                    href={`https://wa.me/${CONTACT_NUMBER.replace(/\D/g, '')}?text=Hi Ovi's Fitness Club, I want to join for the ${plan.name} plan.`}
                     className={`mt-auto w-full py-5 rounded-3xl font-black uppercase text-xs tracking-widest transition-all ${plan.popular ? 'bg-neon text-black hover:scale-105 hover:shadow-[0_0_40px_rgba(204,255,0,0.4)]' : 'bg-white/10 text-white hover:bg-white/20'}`}
                   >
                     Select Plan
@@ -435,7 +443,7 @@ export default function App() {
       </section>
 
       {/* Transformation / Gallery */}
-      <section id="transformation" className="py-32 px-6">
+      <section id="transformation" className="relative py-32 px-6 z-10">
         <div className="max-w-7xl mx-auto">
            <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-20">
               <div>
@@ -443,18 +451,18 @@ export default function App() {
                 <p className="text-gray-500 uppercase tracking-widest text-xs font-bold">Results that speak for themselves</p>
               </div>
               <div className="flex gap-4">
-                 <button className="bg-white/5 p-4 rounded-full border border-white/10 hover:border-neon transition-colors italic">View All Gallery</button>
+                 <button className="bg-white/5 backdrop-blur-md px-6 py-4 rounded-full border border-white/10 hover:border-neon transition-colors italic text-sm text-gray-300 font-bold tracking-widest uppercase">View All Gallery</button>
               </div>
            </div>
 
            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[300px]">
               {[
-                { url: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80", span: "md:col-span-2 md:row-span-2" },
-                { url: "https://images.unsplash.com/photo-149175235542e-dd9da98894b9?auto=format&fit=crop&q=80", span: "" },
-                { url: "https://images.unsplash.com/photo-1549476464-37392f71752a?auto=format&fit=crop&q=80", span: "" },
-                { url: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80", span: "md:col-span-2" },
+                { url: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80", span: "md:col-span-2 md:row-span-2" },
+                { url: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80", span: "" },
+                { url: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80", span: "" },
+                { url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80", span: "md:col-span-2" },
                 { url: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80", span: "" },
-                { url: "https://images.unsplash.com/photo-1583454110551-21f2fa2002k?auto=format&fit=crop&q=80", span: "" }
+                { url: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&q=80", span: "" }
               ].map((img, i) => (
                 <motion.div 
                   key={i} 
@@ -479,8 +487,8 @@ export default function App() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-[#111] py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative py-32 px-6 z-10">
+        <div className="max-w-4xl mx-auto text-center bg-black/30 backdrop-blur-2xl border border-white/10 p-12 md:p-20 rounded-[3rem] shadow-2xl">
            <Star className="w-12 h-12 text-neon mx-auto mb-8" />
            <p className="text-3xl md:text-5xl font-display font-black italic tracking-tighter uppercase mb-12">
              "The best gym in Srinagar. Professional instructors, clean environment, and a motivating vibe that keeps me coming back every single day."
@@ -498,8 +506,8 @@ export default function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 bg-black">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+      <section id="contact" className="relative py-32 px-6 z-10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 bg-black/20 backdrop-blur-3xl border border-white/5 p-8 md:p-16 rounded-[3rem]">
           <div className="space-y-12">
             <div>
               <h2 className="text-5xl md:text-7xl font-display font-black uppercase italic tracking-tighter mb-4">Get In <span className="text-neon">Touch</span>.</h2>
@@ -522,7 +530,7 @@ export default function App() {
                    <Clock className="w-6 h-6" />
                 </div>
                 <div>
-                   <h4 className="font-bold uppercase tracking-tight text-lg mb-1">Hub Hours</h4>
+                   <h4 className="font-bold uppercase tracking-tight text-lg mb-1">Club Hours</h4>
                    <p className="text-gray-400 font-light italic">General: 5 AM – 10 PM Daily</p>
                    <p className="text-[#FF007F] text-xs font-black uppercase tracking-widest mt-1">Female Sessions: 10 AM – 1 PM</p>
                 </div>
@@ -568,7 +576,7 @@ export default function App() {
                   </Map>
                   {/* Map Overlay Controls */}
                   <div className="absolute bottom-6 left-6 p-6 bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/10 rounded-xl max-w-sm hidden md:block">
-                     <h4 className="font-display text-xl mb-3 text-neon italic uppercase tracking-tighter italic">Hub Information</h4>
+                     <h4 className="font-display text-xl mb-3 text-neon italic uppercase tracking-tighter italic">Club Information</h4>
                      <div className="space-y-4 text-xs">
                        <div className="flex items-start gap-3">
                          <Clock className="w-4 h-4 mt-0.5 text-gray-500" />
@@ -606,7 +614,7 @@ export default function App() {
                  <div className="absolute inset-0 flex items-center justify-center">
                     <div className="bg-black/80 backdrop-blur-xl border border-white/10 p-12 rounded-[2.5rem] text-center max-w-sm">
                        <MapPin className="w-12 h-12 text-neon mx-auto mb-6" />
-                       <h3 className="text-2xl font-display font-black italic uppercase tracking-tighter mb-4">Locate the Hub</h3>
+                       <h3 className="text-2xl font-display font-black italic uppercase tracking-tighter mb-4">Locate the Club</h3>
                        <p className="text-gray-500 text-sm font-light mb-8 italic">Find us at Jamia Masjid Chowk, Nowgam, Srinagar.</p>
                        <a 
                          href={MAP_URL} 
@@ -625,11 +633,11 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="py-20 border-t border-white/10 px-6 bg-[#050505]">
+      <footer className="py-20 border-t border-white/10 px-6 relative z-10 bg-black/40 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
            <div className="flex items-center gap-3 mb-8">
             <div className="bg-neon text-black p-2 rounded-sm font-black text-2xl italic leading-none">O</div>
-            <span className="font-display font-black text-3xl tracking-tighter uppercase italic">Ovi's <span className="text-neon">Fitness</span> Hub</span>
+            <span className="font-display font-black text-3xl tracking-tighter uppercase italic">Ovi's <span className="text-neon">Fitness</span> Club</span>
           </div>
           <p className="text-sm font-light italic text-gray-500 max-w-md mb-12">
             Your transformation starts the moment you decide to step in. The pride of Srinagar's fitness community since inception.
@@ -642,7 +650,7 @@ export default function App() {
           </div>
           <div className="w-full h-[1px] bg-white/5 mb-12"></div>
           <p className="text-xs font-bold uppercase tracking-widest text-gray-800">
-             &copy; 2024 Ovi's Fitness Hub. Designed for the Driven.
+             &copy; 2024 Ovi's Fitness Club. Designed for the Driven.
           </p>
         </div>
       </footer>
